@@ -1,0 +1,14 @@
+⚠ [9047/9057] Built Challenge (13s)
+warning: Challenge.lean:47:8: declaration uses `sorry`
+✔ [9049/9057] Built Statements (13s)
+ℹ [9051/9057] Built OeisA394725.Proof (14s)
+info: OeisA394725/Proof.lean:171:0: 'A394725.twentyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394725/Proof.lean:172:0: 'A394725.eighty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394725/Proof.lean:173:0: 'A394725.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9052/9057] Built OeisA394725 (4.2s)
+✔ [9054/9057] Built Solution (4.2s)
+ℹ [9056/9057] Built Verify (3.0s)
+info: Verify.lean:46:0: 'Verify.A394725_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:47:0: 'Verify.solution_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:48:0: 'OeisA394725.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9057 jobs).

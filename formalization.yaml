@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The question in OEIS A394725: the divisor-power conditions for 2k and for k^2 are incomparable (22 and 80)"
+  description: >-
+    OEIS A394725 lists the numbers k such that the sum of the proper divisors of k, each
+    raised to some power greater than zero, can be made equal to 2k. The entry asks
+    whether the same numbers are obtained with the target k^2 instead of 2k, and remarks
+    that the terms for k^2 look like a subsequence. The formalization proves that
+    neither condition implies the other: 22 satisfies the condition for 2k (1 + 2^5 + 11
+    = 44) and not the condition for k^2 = 484, and 80 satisfies the condition for k^2 =
+    6400 and not the condition for 2k = 160.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11B83"]
+
+sources:
+  - title: "OEIS A394725: Numbers k such that the sum of its proper divisors, each to some power greater than zero, is equal to 2*k (sequence, and the question in its comments)"
+    authors:
+      - "Leo Hennig"
+    contributors:
+      - name: "Leo Hennig"
+        role: "problem-proposer"
+    id: "https://oeis.org/A394725"
+    type: "other"
+    location: "https://oeis.org/A394725, comments section"
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry asks, without an answer: "Is this equal to the
+      numbers that have such an exponent configuration for k^2 instead of 2*k? Looks
+      like the terms for k^2 are a subsequence." (read on 2026-12-05; the comment is
+      unsigned and is in the author's submission of Mar 30 2026). The Lean theorem
+      answers the question in the negative with two explicit numbers; the entry states
+      no result of this form, which is why the relationship is "adapts". The proof is
+      the Lean proof in this repository.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/480dcbe0bea4445db630804f579a7ce58700ba2e/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA394725/Proof.lean is
+      lean-verified/Proofs/A394725.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). A written argument by the author for this statement is
+      A394725-incomparable/README.md in that repository. It is not a comment of the
+      OEIS entry.
+
+status:
+  scope: >-
+    One theorem about the two numbers 22 and 80. No description of either set is proved,
+    and nothing is stated about which other numbers separate the two conditions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA394725.incomparable"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    The entry asks whether two sets are equal and suggests that one is contained in the
+    other. The Lean statement does not mention the sets: it gives the two numbers 22 and
+    80 and says that 22 satisfies the condition for 2k and not the one for k^2, and 80
+    the reverse; that the sets differ and that neither contains the other follows. The
+    sequence A394725 is not a Lean object; the condition is the predicate Rep k T, in
+    which an exponent function e : N -> N is required to be positive on the proper
+    divisors of k and is unconstrained elsewhere.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of this statement has been reviewed or approved by OEIS editors.
+    The Lean statement has not been reviewed by a third party. Mechanical checks by the
+    author's tools are recorded in verification/: full build, axioms of the theorem,
+    keyword search, check of the port, and comparison of the elaborated Challenge and
+    Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA394725"
+  statements:
+    - source: "OEIS A394725, comments section, question of the author"
+      lean: "OeisA394725.incomparable"
+      module: "Solution"
+      status: "proved"
+      note: "Two explicit witnesses instead of a statement about sets; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Leo Hennig for the sequence and the question."

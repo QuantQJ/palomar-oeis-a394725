@@ -1,0 +1,6 @@
+info: OeisA394725/Proof.lean:171:0: 'A394725.twentyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394725/Proof.lean:172:0: 'A394725.eighty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394725/Proof.lean:173:0: 'A394725.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:46:0: 'Verify.A394725_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:47:0: 'Verify.solution_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:48:0: 'OeisA394725.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]

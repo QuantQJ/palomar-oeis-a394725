@@ -1,0 +1,30 @@
+def OeisA394725.Rep : (k T : Nat) → Prop :=
+fun (k T : Nat) =>
+  @Exists.{1} (Nat → Nat) fun (e : Nat → Nat) =>
+    And
+      (∀ (d : Nat),
+        @Membership.mem.{0, 0} Nat (Finset.{0} Nat)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (@Finset.instSetLike.{0} Nat)) (Nat.properDivisors k)
+            d →
+          @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (e d))
+      (@Eq.{1} Nat
+        (@Finset.sum.{0, 0} Nat Nat Nat.instAddCommMonoid (Nat.properDivisors k) fun (d : Nat) =>
+          @HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) d (e d))
+        T)
+def OeisA394725.IsTerm : (k : Nat) → Prop :=
+fun (k : Nat) =>
+  OeisA394725.Rep k
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+def OeisA394725.IsSquareTerm : (k : Nat) → Prop :=
+fun (k : Nat) =>
+  OeisA394725.Rep k
+    (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) k
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+OeisA394725.incomparable : And
+  (And (OeisA394725.IsTerm (@OfNat.ofNat.{0} Nat (nat_lit 22) (instOfNatNat (nat_lit 22))))
+    (Not (OeisA394725.IsSquareTerm (@OfNat.ofNat.{0} Nat (nat_lit 22) (instOfNatNat (nat_lit 22))))))
+  (And (OeisA394725.IsSquareTerm (@OfNat.ofNat.{0} Nat (nat_lit 80) (instOfNatNat (nat_lit 80))))
+    (Not (OeisA394725.IsTerm (@OfNat.ofNat.{0} Nat (nat_lit 80) (instOfNatNat (nat_lit 80))))))
